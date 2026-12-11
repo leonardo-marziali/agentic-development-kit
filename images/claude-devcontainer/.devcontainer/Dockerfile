@@ -17,6 +17,7 @@ ARG SONAR_CLI_VERSION=latest
 ARG RUFF_VERSION=latest
 ARG LLM_WIKI_VERSION=latest
 ARG EDITORCONFIG_CHECKER_VERSION=latest
+ARG OASDIFF_VERSION=latest
 ARG MARKETPLACE_REF=
 ARG USERNAME=node
 
@@ -37,6 +38,7 @@ RUN --mount=type=bind,target=/tmp/devcontainer \
     RUFF_VERSION="${RUFF_VERSION}" \
     LLM_WIKI_VERSION="${LLM_WIKI_VERSION}" \
     EDITORCONFIG_CHECKER_VERSION="${EDITORCONFIG_CHECKER_VERSION}" \
+    OASDIFF_VERSION="${OASDIFF_VERSION}" \
       bash /tmp/devcontainer/install-tools.sh \
     && ln -sfn "$(dirname "$(dirname "$(readlink -f "$(command -v javac)")")")" /usr/lib/jvm/default-jdk
 
