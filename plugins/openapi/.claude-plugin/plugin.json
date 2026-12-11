@@ -1,0 +1,22 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "openapi",
+  "version": "0.1.0",
+  "description": "OpenAPI authoring for Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2: version-accurate syntax skills, scaffolds, bundle/split and breaking-change commands, and a session-scoped Redocly CLI lint loop that blocks the stop while documents this session changed have errors.",
+  "author": {
+    "name": "Leonardo Marziali",
+    "url": "https://github.com/leonardo-marziali"
+  },
+  "homepage": "https://github.com/leonardo-marziali/agentic-development-kit",
+  "repository": "https://github.com/leonardo-marziali/agentic-development-kit.git",
+  "license": "Apache-2.0",
+  "keywords": ["openapi", "swagger", "redocly", "oasdiff", "api", "linting"],
+  "userConfig": {
+    "whole_files": {
+      "type": "boolean",
+      "title": "Work on whole files",
+      "description": "Block on Redocly errors anywhere in the touched files, even inside a git repository. Off by default: in a git repository only errors on lines that differ from the session's starting commit block the stop (outside one, whole files are always checked).",
+      "default": false
+    }
+  }
+}

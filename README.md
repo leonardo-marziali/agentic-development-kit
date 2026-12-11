@@ -49,6 +49,7 @@ plugins/                          Individual plugins hosted by this marketplace
   diagrams/                       Diagram and charting skills (Mermaid export)
   writing/                        Writing-style skills (Italian technical writing)
   java/                           JDT formatting, Java standard, NullAway, ArchUnit
+  openapi/                        OpenAPI skills, Redocly lint hooks, oasdiff
 ```
 
 Each plugin under `plugins/` is self-contained with its own `plugin.json`,
@@ -114,6 +115,12 @@ Additional tooling used but not installed as an npm dependency:
   `npx -y pyright`, so (like `markdownlint-cli`) it needs network access
   or a warm `npx` cache the first time. Install it yourself, e.g.
   `npm i -g pyright` or `pipx install pyright`, to skip that.
+- [Redocly CLI](https://redocly.com/docs/cli/) and
+  [`oasdiff`](https://github.com/oasdiff/oasdiff) — run by the `openapi`
+  plugin's hooks and its breaking-change command. Redocly needs no install
+  (the hooks fall back to `npx -y @redocly/cli@2`); oasdiff has no npm
+  package, e.g. `brew install oasdiff`. Without them, the `openapi` suite's
+  tool-dependent tests skip locally (CI installs both and runs them).
 
 ### Shared packages and plugin dependencies
 
@@ -121,7 +128,7 @@ Additional tooling used but not installed as an npm dependency:
 installed plugins can depend on it. Today that is
 [`@leonardo-marziali/ad-lfl-kit`](packages/ad-lfl-kit) — the "track what this
 session touched, then check it before the session ends" loop that the
-`markdown`, `sonarqube` and `python` plugins build on.
+`markdown`, `sonarqube`, `python` and `openapi` plugins build on.
 
 `packages/*` is the only pnpm workspace. **`plugins/*` is deliberately not a
 workspace member**, because a plugin has to resolve the same published
@@ -241,6 +248,7 @@ cd plugins/editorconfig && pnpm test
 cd plugins/python && pnpm test
 cd plugins/java && pnpm test
 cd plugins/sonarqube && pnpm test
+cd plugins/openapi && pnpm test
 ```
 
 The root `pnpm test` covers this repo's own hooks in `.claude/hooks/`, the
@@ -250,7 +258,8 @@ own README ([markdown](plugins/markdown/README.md),
 [editorconfig](plugins/editorconfig/README.md),
 [python](plugins/python/README.md),
 [java](plugins/java/README.md),
-[sonarqube](plugins/sonarqube/README.md))
+[sonarqube](plugins/sonarqube/README.md),
+[openapi](plugins/openapi/README.md))
 for what its suite covers.
 
 A plugin suite needs that plugin's dependencies present, so run `npm ci` in
@@ -264,7 +273,8 @@ runs whichever suites are affected by a given pull request (via
 change) and uploads each one's coverage to
 [Codecov](https://codecov.io/gh/leonardo-marziali/agentic-development-kit)
 under its own flag (`repo-root`, `ad-lfl-kit`, `markdown-plugin`,
-`prettier-plugin`, `editorconfig-plugin`, `python-plugin`, `sonarqube-plugin`).
+`prettier-plugin`, `editorconfig-plugin`, `python-plugin`, `sonarqube-plugin`,
+`openapi-plugin`).
 [`codecov.yml`](codecov.yml) carries each flag's last-known coverage forward
 on commits that don't re-upload it, so the badge above — the combined
 coverage across every flag — stays accurate even though the suites upload

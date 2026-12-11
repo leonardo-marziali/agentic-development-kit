@@ -1,0 +1,66 @@
+# Swagger 2.0 (OpenAPI 2.0) starter. Replace every TODO before publishing.
+swagger: '2.0'
+info:
+  title: TODO API title
+  version: 0.1.0
+  description: TODO describe what this API is for.
+  license:
+    name: TODO license name
+    url: https://example.org/TODO-license
+host: api.example.org # TODO real host, no scheme or path
+basePath: /v1
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+securityDefinitions:
+  bearerAuth:
+    type: apiKey
+    in: header
+    name: Authorization
+security:
+  - bearerAuth: []
+tags:
+  - name: items
+    description: TODO describe the resource.
+paths:
+  /items/{itemId}:
+    get:
+      tags:
+        - items
+      operationId: getItem
+      summary: Get an item
+      parameters:
+        - name: itemId
+          in: path
+          required: true
+          type: string
+      responses:
+        '200':
+          description: The item.
+          schema:
+            $ref: '#/definitions/Item'
+        '404':
+          description: No item with that id.
+          schema:
+            $ref: '#/definitions/Error'
+definitions:
+  Item:
+    type: object
+    required:
+      - id
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+        x-nullable: true
+  Error:
+    type: object
+    required:
+      - message
+    properties:
+      message:
+        type: string

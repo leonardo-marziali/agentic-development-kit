@@ -194,7 +194,7 @@ uses it:
 
 - `leonardo-marziali/agentic-development-kit`: `markdown`, `prettier`,
   `editorconfig`, `python`, `java`, `sonarqube`, `git`, `github`,
-  `diagrams`, `writing`
+  `diagrams`, `writing`, `openapi`
 - `anthropics/claude-plugins-official`: `jdtls-lsp`, `pyright-lsp`,
   `typescript-lsp`, `skill-creator`, `claude-code-setup`, plus `github`
   (a dependency of `github@agentic-development-kit`; `pyright-lsp` and
@@ -225,6 +225,7 @@ works inside the container. The list lives in
 | `mmdc` (`@mermaid-js/mermaid-cli`)         | `diagrams`              |
 | Chromium, Liberation fonts                 | `mmdc`                  |
 | Python 3                                   | `diagrams`, `writing`   |
+| `redocly` (`@redocly/cli`), `oasdiff`      | `openapi`               |
 | OpenJDK 21, `jdtls`                        | `jdtls-lsp`             |
 | `pyright`                                  | `pyright-lsp`           |
 | `typescript`, `typescript-language-server` | `typescript-lsp`        |
@@ -265,6 +266,7 @@ each downloaded tool (all default to the newest release):
 - `LLM_WIKI_VERSION` — an `llm-wiki-tool` release on PyPI such as `0.1.1`
 - `EDITORCONFIG_CHECKER_VERSION` — an editorconfig-checker release such as
   `4.0.2`
+- `OASDIFF_VERSION` — an oasdiff release such as `1.42.0`
 - `MARKETPLACE_REF` — the git ref of this repository's marketplace to
   install plugins from (empty: the default branch). Pull request builds
   set it to the PR's branch, so a newly added plugin can be installed
@@ -272,7 +274,7 @@ each downloaded tool (all default to the newest release):
 
 Every download is HTTPS-only and verified before it is installed or run:
 Claude Code against the sha256 in its release manifest, editorconfig-checker
-against the release's `checksums.txt`, ruff and
+and oasdiff against their release's `checksums.txt`, ruff and
 `llm-wiki-tool` (with its dependencies) against the sha256 PyPI's index
 publishes for each wheel, the SonarQube CLI
 against SonarSource's OpenPGP signature (key in

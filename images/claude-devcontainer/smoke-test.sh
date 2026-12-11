@@ -6,7 +6,7 @@ set -euo pipefail
 
 for bin in claude marksman jdtls java pyright-langserver \
   typescript-language-server markdownlint prettier ruff pyright sonar docker gh gh-login wiki \
-  editorconfig-checker mmdc chromium; do
+  editorconfig-checker mmdc chromium redocly oasdiff; do
   path="$(command -v "${bin}")" || { echo "missing binary: ${bin}" >&2; exit 1; }
   printf '%-28s %s\n' "${bin}" "${path}"
 done
@@ -15,6 +15,8 @@ claude --version
 sonar --version
 python3 -c 'import yaml'
 editorconfig-checker --version
+REDOCLY_TELEMETRY=off redocly --version
+oasdiff --version
 
 # mmdc must actually render: Puppeteer has to find Debian's chromium and be
 # able to start it as the non-root user (no sandbox inside a container).
@@ -65,6 +67,7 @@ expected=(
   java@agentic-development-kit
   diagrams@agentic-development-kit
   writing@agentic-development-kit
+  openapi@agentic-development-kit
   github@claude-plugins-official
   superpowers@superpowers-marketplace
   context7@context7-marketplace

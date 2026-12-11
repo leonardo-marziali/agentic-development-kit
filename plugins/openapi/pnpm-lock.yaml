@@ -1,0 +1,23 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+  .:
+    dependencies:
+      '@leonardo-marziali/ad-lfl-kit':
+        specifier: 5.5.0
+        version: 5.5.0
+
+packages:
+  '@leonardo-marziali/ad-lfl-kit@5.5.0':
+    resolution:
+      {
+        integrity: sha512-8W/Grmrfk6F1sy+LUJE/zqxgkyS5mdB9cnwqpWetV1PKcXc889zA5WMUsA0HhiEnpRo98TEB4RrCgaWEjh3djw==,
+      }
+    engines: { node: '>=24.20.0' }
+
+snapshots:
+  '@leonardo-marziali/ad-lfl-kit@5.5.0': {}

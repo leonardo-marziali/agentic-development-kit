@@ -13,6 +13,7 @@
 #   java                        JDK 21 (jdtls-lsp below)
 #   diagrams                    mermaid-cli (mmdc) + Chromium, python3
 #   writing                     python3
+#   openapi                     redocly (@redocly/cli), oasdiff
 #   jdtls-lsp                   jdtls + JDK 21
 #   pyright-lsp                 pyright-langserver
 #   typescript-lsp              typescript-language-server + typescript
@@ -32,6 +33,7 @@ SONAR_CLI_VERSION="${SONAR_CLI_VERSION:-${LATEST}}"
 RUFF_VERSION="${RUFF_VERSION:-${LATEST}}"
 LLM_WIKI_VERSION="${LLM_WIKI_VERSION:-${LATEST}}"
 EDITORCONFIG_CHECKER_VERSION="${EDITORCONFIG_CHECKER_VERSION:-${LATEST}}"
+OASDIFF_VERSION="${OASDIFF_VERSION:-${LATEST}}"
 # Where host wikis are mounted (see the README): one wiki, or a folder of
 # wikis. The Dockerfile points LLM_WIKI_SCAN_DIR here and the `wiki` wrapper
 # (wiki-shim.sh) scans it.
@@ -63,6 +65,7 @@ rm -rf /var/lib/apt/lists/*
 # and the Dockerfile points Puppeteer at Debian's chromium instead.
 npm install -g --ignore-scripts \
   @mermaid-js/mermaid-cli \
+  @redocly/cli \
   markdownlint-cli \
   prettier \
   pyright \
@@ -130,6 +133,29 @@ tar -xzf "${ec_tmp}/${ec_file}" -C "${ec_tmp}" editorconfig-checker
 install -m 755 "${ec_tmp}/editorconfig-checker" /usr/local/bin/editorconfig-checker
 rm -rf "${ec_tmp}"
 editorconfig-checker --version
+
+# oasdiff (openapi plugin's breaking-change command), the release binary
+# checked against the release's checksums.txt. Its asset names carry the
+# version, so "latest" is resolved to a tag through the releases/latest
+# redirect first.
+if [[ "${OASDIFF_VERSION}" == "${LATEST}" ]]; then
+  oasdiff_tag="$(curl --proto '=https' --tlsv1.2 -fsSLI -o /dev/null -w '%{url_effective}' \
+    https://github.com/oasdiff/oasdiff/releases/latest)"
+  OASDIFF_VERSION="${oasdiff_tag##*/}"
+fi
+OASDIFF_VERSION="${OASDIFF_VERSION#v}"
+oasdiff_base="https://github.com/oasdiff/oasdiff/releases/download/v${OASDIFF_VERSION}"
+oasdiff_file="oasdiff_${OASDIFF_VERSION}_linux_${GO_ARCH}.tar.gz"
+oasdiff_tmp="$(mktemp -d)"
+fetch "${oasdiff_base}/${oasdiff_file}" -o "${oasdiff_tmp}/${oasdiff_file}"
+fetch "${oasdiff_base}/checksums.txt" -o "${oasdiff_tmp}/checksums.txt"
+[[ "$(grep -cE "  ${oasdiff_file}\$" "${oasdiff_tmp}/checksums.txt")" == 1 ]] \
+  || { echo "oasdiff: no checksum for ${oasdiff_file}" >&2; exit 1; }
+(cd "${oasdiff_tmp}" && grep -E "  ${oasdiff_file}\$" checksums.txt | sha256sum -c --quiet -)
+tar -xzf "${oasdiff_tmp}/${oasdiff_file}" -C "${oasdiff_tmp}" oasdiff
+install -m 755 "${oasdiff_tmp}/oasdiff" /usr/local/bin/oasdiff
+rm -rf "${oasdiff_tmp}"
+oasdiff --version
 
 # SonarQube CLI, verified against SonarSource's OpenPGP signature. The key
 # (sonarsource.asc) is the one the CLI itself embeds for verifying its

@@ -1,0 +1,12 @@
+{
+  "name": "openapi-plugin-tests",
+  "private": true,
+  "description": "Runtime dependencies and test tooling for the openapi plugin's hooks. Claude Code installs `dependencies` from package-lock.json when it caches the plugin; the hooks themselves shell out to Redocly CLI (a local install, PATH, or npx @redocly/cli).",
+  "dependencies": {
+    "@leonardo-marziali/ad-lfl-kit": "5.5.0"
+  },
+  "scripts": {
+    "test": "node --test \"scripts/hooks/__tests__/*.test.js\"",
+    "test:coverage": "mkdir -p coverage && node --test --experimental-test-coverage --test-coverage-exclude=\"**/__tests__/**\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=coverage/lcov.info \"scripts/hooks/__tests__/*.test.js\""
+  }
+}

@@ -79,6 +79,13 @@
       "keywords": ["diagrams", "charts", "mermaid", "svg", "png"]
     },
     {
+      "name": "openapi",
+      "source": "./plugins/openapi",
+      "description": "Version-accurate OpenAPI authoring for Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2: syntax and migration skills, scaffolds, bundle/split and breaking-change (oasdiff) commands, and a session-scoped Redocly CLI lint loop that blocks the stop while specs this session changed have errors.",
+      "category": "quality",
+      "keywords": ["openapi", "swagger", "redocly", "oasdiff", "api", "linting"]
+    },
+    {
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Writing-style skills, starting with Italian technical writing that avoids translationese and AI tics, with a checker for calques.",

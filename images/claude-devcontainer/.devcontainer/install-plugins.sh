@@ -38,6 +38,7 @@ PLUGINS=(
   "java@agentic-development-kit"
   "diagrams@agentic-development-kit"
   "writing@agentic-development-kit"
+  "openapi@agentic-development-kit"
   # Third-party
   "superpowers@superpowers-marketplace"
   "context7@context7-marketplace"

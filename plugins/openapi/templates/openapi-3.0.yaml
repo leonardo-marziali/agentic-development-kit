@@ -1,0 +1,71 @@
+# OpenAPI 3.0 starter. Replace every TODO before publishing.
+openapi: 3.0.4
+info:
+  title: TODO API title
+  version: 0.1.0
+  description: TODO describe what this API is for.
+  license:
+    name: TODO license name
+    url: https://example.org/TODO-license
+servers:
+  - url: https://api.example.org/v1 # TODO real server URL
+security:
+  - bearerAuth: []
+tags:
+  - name: items
+    description: TODO describe the resource.
+paths:
+  /items/{itemId}:
+    get:
+      tags:
+        - items
+      operationId: getItem
+      summary: Get an item
+      parameters:
+        - $ref: '#/components/parameters/ItemId'
+      responses:
+        '200':
+          description: The item.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  parameters:
+    ItemId:
+      name: itemId
+      in: path
+      required: true
+      schema:
+        type: string
+  responses:
+    NotFound:
+      description: No resource with that id.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Item:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+          nullable: true
+    Error:
+      type: object
+      required:
+        - message
+      properties:
+        message:
+          type: string
