@@ -1,7 +1,11 @@
 name: PR Title
 
+# `pull_request`, not `pull_request_target`: this job only reads the PR's
+# title through a read-only token and never checks out its code, so it needs
+# none of pull_request_target's base-repository privileges — and GitHub's
+# default Actions policy blocks pull_request_target on public repositories.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 
 permissions:
