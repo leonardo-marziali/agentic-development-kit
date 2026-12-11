@@ -50,6 +50,8 @@ jobs:
               - 'plugins/java/**'
             sonarqube:
               - 'plugins/sonarqube/**'
+            openapi:
+              - 'plugins/openapi/**'
 
       - name: Build test matrix
         id: set-matrix
@@ -63,6 +65,7 @@ jobs:
           PYTHON_CHANGED: ${{ steps.filter.outputs.python }}
           JAVA_CHANGED: ${{ steps.filter.outputs.java }}
           SONARQUBE_CHANGED: ${{ steps.filter.outputs.sonarqube }}
+          OPENAPI_CHANGED: ${{ steps.filter.outputs.openapi }}
         run: |
           entries='[]'
           add() {
@@ -95,6 +98,9 @@ jobs:
           fi
           if [ "$WORKFLOW_CHANGED" = "true" ] || [ "$SONARQUBE_CHANGED" = "true" ]; then
             add "sonarqube" "plugins/sonarqube" "sonarqube-plugin"
+          fi
+          if [ "$WORKFLOW_CHANGED" = "true" ] || [ "$OPENAPI_CHANGED" = "true" ]; then
+            add "openapi" "plugins/openapi" "openapi-plugin"
           fi
           echo "matrix=$entries" >> "$GITHUB_OUTPUT"
 
@@ -139,6 +145,28 @@ jobs:
       - name: Install ruff
         if: matrix.suite.name == 'python'
         run: pipx install ruff
+
+      # The openapi plugin's suites run the real Redocly CLI and oasdiff (they
+      # fail rather than skip when CI is set). Redocly comes from npm;
+      # oasdiff is a Go binary, so take the latest release tarball and check
+      # it against the release's checksums.txt, as the DevContainer image
+      # does.
+      - name: Install Redocly CLI and oasdiff
+        if: matrix.suite.name == 'openapi'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          npm install -g --ignore-scripts @redocly/cli@2
+          tag="$(gh release view --repo oasdiff/oasdiff --json tagName --jq .tagName)"
+          file="oasdiff_${tag#v}_linux_amd64.tar.gz"
+          tmp="$(mktemp -d)"
+          gh release download "$tag" --repo oasdiff/oasdiff --dir "$tmp" \
+            --pattern "$file" --pattern checksums.txt
+          (cd "$tmp" && grep -E "  ${file}\$" checksums.txt | sha256sum -c --quiet -)
+          tar -xzf "$tmp/$file" -C "$tmp" oasdiff
+          sudo install -m 755 "$tmp/oasdiff" /usr/local/bin/oasdiff
+          redocly --version
+          oasdiff --version
 
       # The java plugin's engine tests compile and run its JDT, Error Prone
       # and ArchUnit tools, which need JDK 21 or newer.
