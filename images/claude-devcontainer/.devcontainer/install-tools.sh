@@ -133,7 +133,12 @@ editorconfig-checker --version
 
 # SonarQube CLI, verified against SonarSource's OpenPGP signature. The key
 # (sonarsource.asc) is the one the CLI itself embeds for verifying its
-# downloads; the build also pins its fingerprint.
+# downloads; the build also pins its primary fingerprint. SonarSource rotates
+# signing subkeys under that primary, so a "signature verification failed"
+# after a release usually means sonarsource.asc predates the new subkey:
+# refresh it (keyserver.ubuntu.com, or the key embedded in the new binary)
+# and check the subkey is bound to the pinned primary. Never change the pin
+# without verifying a new primary key independently.
 SONARSOURCE_KEY_FPR="679F1EE92B19609DE816FDE81DB198F93525EC1A"
 sonar_base="https://binaries.sonarsource.com/Distribution/sonarqube-cli"
 if [[ "${SONAR_CLI_VERSION}" == "${LATEST}" ]]; then
