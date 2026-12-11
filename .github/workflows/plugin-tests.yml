@@ -147,7 +147,8 @@ jobs:
         run: pipx install ruff
 
       # The openapi plugin's suites run the real Redocly CLI and oasdiff (they
-      # fail rather than skip when CI is set). Redocly comes from npm;
+      # fail rather than skip when CI is set). Redocly comes from npm at an
+      # exact version, so a new release can't change the suite unseen;
       # oasdiff is a Go binary, so take the latest release tarball and check
       # it against the release's checksums.txt, as the DevContainer image
       # does.
@@ -156,7 +157,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          npm install -g --ignore-scripts @redocly/cli@2
+          npm install -g --ignore-scripts @redocly/cli@2.91.0
           tag="$(gh release view --repo oasdiff/oasdiff --json tagName --jq .tagName)"
           file="oasdiff_${tag#v}_linux_amd64.tar.gz"
           tmp="$(mktemp -d)"
