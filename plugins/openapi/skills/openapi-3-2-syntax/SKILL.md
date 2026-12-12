@@ -1,6 +1,6 @@
 ---
 name: openapi-3-2-syntax
-description: Use when reading, writing or fixing an OpenAPI 3.2.x document (root `openapi: 3.2.0`/`3.2.1`), or when a task needs a 3.2 feature — the HTTP QUERY method, additionalOperations for custom methods, `in: querystring`, `$self`, hierarchical tags (summary/parent/kind), server `name`, streaming/sequential media types (itemSchema, JSON Lines, NDJSON, SSE), positional multipart encoding, components.mediaTypes, Example dataValue/serializedValue, discriminator defaultMapping, XML nodeType, OAuth2 device flow and oauth2MetadataUrl. Lists exactly what 3.2 adds on top of 3.1. Not for 3.0, 3.1 or Swagger 2.0 documents.
+description: 'Use when reading, writing or fixing an OpenAPI 3.2.x document (root `openapi: 3.2.0`/`3.2.1`), or when a task needs a 3.2 feature — the HTTP QUERY method, additionalOperations for custom methods, `in: querystring`, `$self`, hierarchical tags (summary/parent/kind), server `name`, streaming/sequential media types (itemSchema, JSON Lines, NDJSON, SSE), positional multipart encoding, components.mediaTypes, Example dataValue/serializedValue, discriminator defaultMapping, XML nodeType, OAuth2 device flow and oauth2MetadataUrl. Lists exactly what 3.2 adds on top of 3.1. Not for 3.0, 3.1 or Swagger 2.0 documents.'
 user-invocable: false
 ---
 

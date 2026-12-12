@@ -1,6 +1,6 @@
 ---
 name: openapi-3-1-syntax
-description: Use when reading, writing or fixing an OpenAPI 3.1.x document (root `openapi: 3.1.0`–`3.1.2`) — JSON Schema 2020-12 schemas, nullable as `type: [x, 'null']`, numeric exclusiveMinimum, `examples` arrays, `const`, `$ref` with siblings, webhooks, jsonSchemaDialect, license.identifier, pathItems, contentMediaType/contentEncoding file uploads, mutualTLS. Lists what changed from 3.0 and the 3.0 habits that are wrong in 3.1. Not for 3.0, 3.2 or Swagger 2.0 documents.
+description: 'Use this skill for ANY question or edit touching a document whose root says `openapi: 3.1.x`, even a quick one-line schema question you think you already know. Many 3.0 habits are wrong in 3.1 and break validation or lint, so check here before answering. Typical cases: how to make a field nullable (`nullable: true` no longer works), exclusiveMinimum/exclusiveMaximum that must now be numbers, `example` vs an `examples` array, `const`, `$ref` with sibling keywords, and binary or file bodies and uploads (`format: binary`/`byte` replaced by contentMediaType/contentEncoding). Also covers JSON Schema 2020-12 keywords, webhooks, components.pathItems, jsonSchemaDialect, license.identifier and mutualTLS. Do not use for 3.0, 3.2 or Swagger 2.0 documents, or for migrating between versions.'
 user-invocable: false
 ---
 
