@@ -1,6 +1,6 @@
 ---
 name: swagger-2-0-syntax
-description: Use when reading, writing or fixing a Swagger 2.0 document (root `swagger: '2.0'`) — host/basePath/schemes, definitions, `in: body` and `in: formData` parameters, `type: file` uploads, collectionFormat, consumes/produces, securityDefinitions and oauth2 flows. Lists what 2.0 allows and the OpenAPI 3.x constructs that are invalid in it. Not for documents whose root says `openapi: 3.x`.
+description: "Use when reading, writing or fixing a Swagger 2.0 document (root `swagger: '2.0'`) — host/basePath/schemes, definitions, `in: body` and `in: formData` parameters, `type: file` uploads, collectionFormat, consumes/produces, securityDefinitions and oauth2 flows. Lists what 2.0 allows and the OpenAPI 3.x constructs that are invalid in it. Not for documents whose root says `openapi: 3.x`."
 user-invocable: false
 ---
 

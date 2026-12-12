@@ -1,6 +1,6 @@
 ---
 name: openapi-3-0-syntax
-description: Use when reading, writing or fixing an OpenAPI 3.0.x document (root `openapi: 3.0.0`–`3.0.4`) — servers, requestBody, components, content/media types, parameter style/explode, `nullable`, schema keywords, file uploads, discriminator, callbacks, links, securitySchemes. Lists what 3.0 allows, especially the JSON Schema keywords it does NOT support (type arrays, const, examples in schemas, numeric exclusiveMinimum). Not for 3.1/3.2 or Swagger 2.0 documents.
+description: 'Use when reading, writing or fixing an OpenAPI 3.0.x document (root `openapi: 3.0.0`–`3.0.4`) — servers, requestBody, components, content/media types, parameter style/explode, `nullable`, schema keywords, file uploads, discriminator, callbacks, links, securitySchemes. Lists what 3.0 allows, especially the JSON Schema keywords it does NOT support (type arrays, const, examples in schemas, numeric exclusiveMinimum). Not for 3.1/3.2 or Swagger 2.0 documents.'
 user-invocable: false
 ---
 
