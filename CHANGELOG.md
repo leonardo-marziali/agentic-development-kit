@@ -1,3 +1,16 @@
+# [5.6.0](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.5.0...v5.6.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* **devcontainer:** refresh SonarSource key for its rotated signing subkey ([#70](https://github.com/leonardo-marziali/agentic-development-kit/issues/70)) ([7d2d4e4](https://github.com/leonardo-marziali/agentic-development-kit/commit/7d2d4e43664056ff08fb671a3eca59d669e5b98e))
+* **openapi:** sharpen the 3.1 syntax skill trigger and quote syntax skill descriptions ([#71](https://github.com/leonardo-marziali/agentic-development-kit/issues/71)) ([dff7058](https://github.com/leonardo-marziali/agentic-development-kit/commit/dff7058f565292be7c5f0f341a9d646c8ab8778a))
+
+
+### Features
+
+* add an OpenAPI plugin and ship Redocly CLI and oasdiff in the DevContainer image ([#68](https://github.com/leonardo-marziali/agentic-development-kit/issues/68)) ([1424cb3](https://github.com/leonardo-marziali/agentic-development-kit/commit/1424cb3b768f579fbdfbd10146177b8a0966db0f))
+
 # [5.5.0](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.4.0...v5.5.0) (2026-11-26)
 
 
