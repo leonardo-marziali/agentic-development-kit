@@ -1,3 +1,10 @@
+# [5.7.0](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.6.0...v5.7.0) (2026-12-15)
+
+
+### Features
+
+* add OpenAPI documentation standard and REST API design plugin ([#72](https://github.com/leonardo-marziali/agentic-development-kit/issues/72)) ([d280f00](https://github.com/leonardo-marziali/agentic-development-kit/commit/d280f000dd84548d8b0e3940283352340d87271b))
+
 # [5.6.0](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.5.0...v5.6.0) (2026-12-13)
 
 

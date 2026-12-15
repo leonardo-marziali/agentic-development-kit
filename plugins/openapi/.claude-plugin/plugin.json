@@ -1,7 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
   "name": "openapi",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "OpenAPI authoring for Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2: version-accurate syntax skills, a documentation standard (DRY components, realistic examples, summaries and Markdown descriptions, operationIds, functional error responses, documented limits) with an opt-in Redocly ruleset, scaffolds, bundle/split and breaking-change commands, and a session-scoped Redocly CLI lint loop that blocks the stop while documents this session changed have errors.",
   "author": {
     "name": "Leonardo Marziali",
