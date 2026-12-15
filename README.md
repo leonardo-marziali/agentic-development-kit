@@ -50,6 +50,7 @@ plugins/                          Individual plugins hosted by this marketplace
   writing/                        Writing-style skills (Italian technical writing)
   java/                           JDT formatting, Java standard, NullAway, ArchUnit
   openapi/                        OpenAPI skills, Redocly lint hooks, oasdiff
+  rest-api-design/                Language-neutral REST API design rules
 ```
 
 Each plugin under `plugins/` is self-contained with its own `plugin.json`,

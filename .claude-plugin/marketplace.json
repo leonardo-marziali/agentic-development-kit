@@ -86,6 +86,13 @@
       "keywords": ["openapi", "swagger", "redocly", "oasdiff", "api", "linting"]
     },
     {
+      "name": "rest-api-design",
+      "source": "./plugins/rest-api-design",
+      "description": "Language-neutral REST API design rules (R1–R8) for designing, implementing and reviewing HTTP APIs: paths, status codes, RFC 9457 errors, HTTP semantics, pagination, a GET request-size budget, bounded inputs and deprecation.",
+      "category": "development",
+      "keywords": ["rest", "api", "http", "api-design", "pagination", "validation"]
+    },
+    {
       "name": "writing",
       "source": "./plugins/writing",
       "description": "Writing-style skills, starting with Italian technical writing that avoids translationese and AI tics, with a checker for calques.",
