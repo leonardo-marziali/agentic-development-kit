@@ -1,9 +1,16 @@
-# OpenAPI 3.0 starter. Replace every TODO before publishing.
+# OpenAPI 3.0 starter. Replace every TODO before publishing, and rename the
+# sample `items` resource. Examples are illustrative: swap them for values
+# your API really returns.
 openapi: 3.0.4
 info:
   title: TODO API title
   version: 0.1.0
-  description: TODO describe what this API is for.
+  description: |
+    TODO describe what this API is for, who calls it, and the main resources
+    it exposes.
+  contact:
+    name: TODO team name
+    url: https://example.org/TODO-contact
   license:
     name: TODO license name
     url: https://example.org/TODO-license
@@ -15,14 +22,97 @@ tags:
   - name: items
     description: TODO describe the resource.
 paths:
+  /items:
+    get:
+      tags:
+        - items
+      operationId: listItems
+      summary: List items
+      description: |
+        Returns the items visible to the caller, newest first.
+
+        - Results are paginated: pass the `nextCursor` of one page as
+          `cursor` to get the next one.
+        - An empty `data` array means there are no more items.
+      parameters:
+        - $ref: '#/components/parameters/Cursor'
+        - $ref: '#/components/parameters/Limit'
+      responses:
+        '200':
+          description: One page of items.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ItemPage'
+              example:
+                data:
+                  - id: 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10
+                    name: Espresso cup
+                nextCursor: eyJpZCI6IjNmMWMyYTllIn0
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags:
+        - items
+      operationId: createItem
+      summary: Create an item
+      description: |
+        Creates an item and returns it, with its `Location`.
+
+        **Business rules**
+
+        - `name` must be unique: creating a second item with the same name
+          fails with `409`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Item'
+            example:
+              name: Espresso cup
+      responses:
+        '201':
+          description: The item was created.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Item'
+              examples:
+                espressoCup:
+                  $ref: '#/components/examples/EspressoCup'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          description: An item with that name already exists.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              examples:
+                duplicateName:
+                  summary: The name is taken
+                  value:
+                    type: https://api.example.org/problems/duplicate-name
+                    title: Item name already in use
+                    status: 409
+                    detail: An item named "Espresso cup" already exists.
   /items/{itemId}:
+    parameters:
+      - $ref: '#/components/parameters/ItemId'
     get:
       tags:
         - items
       operationId: getItem
       summary: Get an item
-      parameters:
-        - $ref: '#/components/parameters/ItemId'
+      description: Returns one item by its id.
       responses:
         '200':
           description: The item.
@@ -30,6 +120,11 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Item'
+              examples:
+                espressoCup:
+                  $ref: '#/components/examples/EspressoCup'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
         '404':
           $ref: '#/components/responses/NotFound'
 components:
@@ -42,30 +137,123 @@ components:
       name: itemId
       in: path
       required: true
+      description: The item's id.
       schema:
         type: string
+        format: uuid
+    Cursor:
+      name: cursor
+      in: query
+      description: The `nextCursor` of the previous page. Omit it for the first page.
+      schema:
+        type: string
+        maxLength: 200
+    Limit:
+      name: limit
+      in: query
+      description: The maximum number of items in one page.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+  headers:
+    Location:
+      description: The URL of the created resource.
+      schema:
+        type: string
+        format: uri
+  examples:
+    EspressoCup:
+      summary: A stored item
+      value:
+        id: 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10
+        name: Espresso cup
   responses:
+    BadRequest:
+      description: The request is malformed or fails validation.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.example.org/problems/validation-error
+            title: Request validation failed
+            status: 400
+            detail: 'limit must be between 1 and 100, got 500.'
+    Unauthorized:
+      description: The bearer token is missing, invalid or expired.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.example.org/problems/unauthorized
+            title: Authentication required
+            status: 401
+            detail: The access token has expired.
     NotFound:
       description: No resource with that id.
       content:
-        application/json:
+        application/problem+json:
           schema:
-            $ref: '#/components/schemas/Error'
+            $ref: '#/components/schemas/Problem'
+          example:
+            type: https://api.example.org/problems/not-found
+            title: Item not found
+            status: 404
+            detail: No item has id 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10.
   schemas:
     Item:
       type: object
+      description: TODO describe the resource.
       required:
         - id
+        - name
       properties:
         id:
           type: string
+          format: uuid
+          readOnly: true
+          description: The server-assigned id.
         name:
           type: string
-          nullable: true
-    Error:
+          minLength: 1
+          maxLength: 120
+          description: The display name, unique across items.
+    ItemPage:
       type: object
+      description: One page of items.
       required:
-        - message
+        - data
       properties:
-        message:
+        data:
+          type: array
+          description: The items on this page.
+          items:
+            $ref: '#/components/schemas/Item'
+        nextCursor:
           type: string
+          nullable: true
+          description: Pass as `cursor` to get the next page; null on the last page.
+    Problem:
+      type: object
+      description: An RFC 9457 problem details object.
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          format: uri
+          description: A URI that identifies the problem type.
+        title:
+          type: string
+          description: A short, human-readable summary of the problem type.
+        status:
+          type: integer
+          description: The HTTP status code.
+        detail:
+          type: string
+          description: An explanation specific to this occurrence.

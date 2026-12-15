@@ -26,8 +26,15 @@ The plugin ships one minimal starter per version in
   2.0. Say that 2.0 is frozen and suggest 3.x.
 
 Starting from the template, not from memory, is what keeps the result valid.
-Each template already carries the fields Redocly's ruleset requires: servers,
-security, license, operation summaries and ids, and a 4xx response.
+Each template is clean under both Redocly's `recommended` ruleset and the
+plugin's documentation standard (`openapi-documentation-standards`, rules
+O1–O10). Each one
+shows the standard in practice:
+
+- shared components and named examples;
+- a paginated list operation;
+- a create that returns `201` with a `Location` header and a functional `409`;
+- problem-details error responses.
 
 ## 1. Settle the inputs
 
@@ -45,9 +52,11 @@ security, license, operation summaries and ids, and a 4xx response.
 
 1. Read the template and write it to the target path.
 2. Replace the `TODO` placeholders with real values from the user's description.
-   Rename the sample `items` resource, its operation, and its schema to fit the
-   API. If the user described real operations, model them in the style the
-   template already uses, which is correct for that version: `components` and
+   Rename the sample `items` resource, its operations, schemas, parameters and
+   examples to fit the API, and keep its structure: shared components, named
+   examples with realistic values, and the documented error responses. If the
+   user described real operations, model them in the style the template
+   already uses, which is correct for that version: `components` and
    `requestBody` in 3.x, `definitions` and `in: body` in 2.0.
 3. Leave a `TODO` where you don't know a value (the real server URL, the
    license, the auth scheme) rather than inventing one, and list those TODOs for
@@ -72,4 +81,5 @@ Fix every error. A warning about a TODO placeholder you left on purpose can
 stay, but say so.
 
 Finish with the file path, the version chosen and why, and the TODOs left for
-the user.
+the user. If the project has no `redocly.yaml`, suggest `/openapi:setup` so
+that later edits are linted against the documentation standard too.

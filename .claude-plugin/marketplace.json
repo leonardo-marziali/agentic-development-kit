@@ -81,9 +81,16 @@
     {
       "name": "openapi",
       "source": "./plugins/openapi",
-      "description": "Version-accurate OpenAPI authoring for Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2: syntax and migration skills, scaffolds, bundle/split and breaking-change (oasdiff) commands, and a session-scoped Redocly CLI lint loop that blocks the stop while specs this session changed have errors.",
+      "description": "Version-accurate OpenAPI authoring for Swagger 2.0 and OpenAPI 3.0, 3.1 and 3.2: syntax and migration skills, an opt-in documentation standard with a Redocly ruleset, scaffolds, bundle/split and breaking-change (oasdiff) commands, and a session-scoped Redocly CLI lint loop that blocks the stop while specs this session changed have errors.",
       "category": "quality",
       "keywords": ["openapi", "swagger", "redocly", "oasdiff", "api", "linting"]
+    },
+    {
+      "name": "rest-api-design",
+      "source": "./plugins/rest-api-design",
+      "description": "Language-neutral REST API design rules (R1–R8) for designing, implementing and reviewing HTTP APIs: paths, status codes, RFC 9457 errors, HTTP semantics, pagination, a GET request-size budget, bounded inputs and deprecation.",
+      "category": "development",
+      "keywords": ["rest", "api", "http", "api-design", "pagination", "validation"]
     },
     {
       "name": "writing",

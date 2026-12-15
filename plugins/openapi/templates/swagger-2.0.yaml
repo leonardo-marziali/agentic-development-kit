@@ -1,9 +1,16 @@
-# Swagger 2.0 (OpenAPI 2.0) starter. Replace every TODO before publishing.
+# Swagger 2.0 (OpenAPI 2.0) starter. Replace every TODO before publishing,
+# and rename the sample `items` resource. Examples are illustrative: swap
+# them for values your API really returns.
 swagger: '2.0'
 info:
   title: TODO API title
   version: 0.1.0
-  description: TODO describe what this API is for.
+  description: |
+    TODO describe what this API is for, who calls it, and the main resources
+    it exposes.
+  contact:
+    name: TODO team name
+    url: https://example.org/TODO-contact
   license:
     name: TODO license name
     url: https://example.org/TODO-license
@@ -26,41 +33,193 @@ tags:
   - name: items
     description: TODO describe the resource.
 paths:
+  /items:
+    get:
+      tags:
+        - items
+      operationId: listItems
+      summary: List items
+      description: |
+        Returns the items visible to the caller, newest first.
+
+        - Results are paginated: pass the `nextCursor` of one page as
+          `cursor` to get the next one.
+        - An empty `data` array means there are no more items.
+      parameters:
+        - $ref: '#/parameters/Cursor'
+        - $ref: '#/parameters/Limit'
+      responses:
+        '200':
+          description: One page of items.
+          schema:
+            $ref: '#/definitions/ItemPage'
+          examples:
+            application/json:
+              data:
+                - id: 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10
+                  name: Espresso cup
+              nextCursor: eyJpZCI6IjNmMWMyYTllIn0
+        '400':
+          $ref: '#/responses/BadRequest'
+        '401':
+          $ref: '#/responses/Unauthorized'
+    post:
+      tags:
+        - items
+      operationId: createItem
+      summary: Create an item
+      description: |
+        Creates an item and returns it, with its `Location`.
+
+        **Business rules**
+
+        - `name` must be unique: creating a second item with the same name
+          fails with `409`.
+      parameters:
+        - name: body
+          in: body
+          required: true
+          description: The item to create.
+          schema:
+            $ref: '#/definitions/Item'
+      responses:
+        '201':
+          description: The item was created.
+          headers:
+            Location:
+              description: The URL of the created item.
+              type: string
+              format: uri
+          schema:
+            $ref: '#/definitions/Item'
+          examples:
+            application/json:
+              id: 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10
+              name: Espresso cup
+        '400':
+          $ref: '#/responses/BadRequest'
+        '401':
+          $ref: '#/responses/Unauthorized'
+        '409':
+          description: An item with that name already exists.
+          schema:
+            $ref: '#/definitions/Error'
+          examples:
+            application/json:
+              code: duplicate-name
+              message: An item named "Espresso cup" already exists.
   /items/{itemId}:
+    parameters:
+      - $ref: '#/parameters/ItemId'
     get:
       tags:
         - items
       operationId: getItem
       summary: Get an item
-      parameters:
-        - name: itemId
-          in: path
-          required: true
-          type: string
+      description: Returns one item by its id.
       responses:
         '200':
           description: The item.
           schema:
             $ref: '#/definitions/Item'
+          examples:
+            application/json:
+              id: 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10
+              name: Espresso cup
+        '401':
+          $ref: '#/responses/Unauthorized'
         '404':
-          description: No item with that id.
-          schema:
-            $ref: '#/definitions/Error'
+          $ref: '#/responses/NotFound'
+parameters:
+  ItemId:
+    name: itemId
+    in: path
+    required: true
+    description: The item's id.
+    type: string
+    format: uuid
+  Cursor:
+    name: cursor
+    in: query
+    description: The `nextCursor` of the previous page. Omit it for the first page.
+    type: string
+    maxLength: 200
+  Limit:
+    name: limit
+    in: query
+    description: The maximum number of items in one page.
+    type: integer
+    minimum: 1
+    maximum: 100
+    default: 20
+responses:
+  BadRequest:
+    description: The request is malformed or fails validation.
+    schema:
+      $ref: '#/definitions/Error'
+    examples:
+      application/json:
+        code: validation-error
+        message: limit must be between 1 and 100, got 500.
+  Unauthorized:
+    description: The bearer token is missing, invalid or expired.
+    schema:
+      $ref: '#/definitions/Error'
+    examples:
+      application/json:
+        code: unauthorized
+        message: The access token has expired.
+  NotFound:
+    description: No resource with that id.
+    schema:
+      $ref: '#/definitions/Error'
+    examples:
+      application/json:
+        code: not-found
+        message: No item has id 3f1c2a9e-8b7d-4e2f-9a61-0c5d7e8f9b10.
 definitions:
   Item:
     type: object
+    description: TODO describe the resource.
     required:
       - id
+      - name
     properties:
       id:
         type: string
+        format: uuid
+        readOnly: true
+        description: The server-assigned id.
       name:
         type: string
+        minLength: 1
+        maxLength: 120
+        description: The display name, unique across items.
+  ItemPage:
+    type: object
+    description: One page of items.
+    required:
+      - data
+    properties:
+      data:
+        type: array
+        description: The items on this page.
+        items:
+          $ref: '#/definitions/Item'
+      nextCursor:
+        type: string
         x-nullable: true
+        description: Pass as `cursor` to get the next page; null on the last page.
   Error:
     type: object
+    description: The error body every failed request returns.
     required:
+      - code
       - message
     properties:
+      code:
+        type: string
+        description: A stable, machine-readable error code.
       message:
         type: string
+        description: A human-readable explanation.

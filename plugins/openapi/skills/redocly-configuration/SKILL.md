@@ -48,6 +48,23 @@ Every ruleset has `struct` (the document matches its declared version) and
 `no-unresolved-refs` at `error`. There is also an undocumented `all` ruleset,
 with every rule at error; don't use it.
 
+### The plugin's documentation-standard ruleset
+
+`/openapi:setup` copies `openapi-standards.yaml` and its custom-rule plugin
+`openapi-standards.mjs` into `.redocly/`, and adds
+`./.redocly/openapi-standards.yaml` to the project's `extends`. It builds on
+`recommended` and enforces rules O1–O10 (see
+`openapi-documentation-standards`).
+
+- Tune it in the project's own `redocly.yaml`: a rule set there, such as
+  `openapi-standards/no-inline-body-schema: off`, wins over the extended
+  file. Don't edit the copies in `.redocly/`, because re-running setup
+  overwrites them.
+- Rules that exist only in OpenAPI 3.x sit in its `oas3_*Rules` blocks.
+  Override them in the same block.
+- Plugins declared in an extended config load relative to that config, so
+  the project needs no `plugins:` entry of its own.
+
 ## Rules and severities
 
 ```yaml

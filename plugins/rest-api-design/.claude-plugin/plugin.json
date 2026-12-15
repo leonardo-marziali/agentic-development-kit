@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "rest-api-design",
+  "version": "0.1.0",
+  "description": "Language-neutral REST API design rules (R1–R8) that guide Claude while designing, implementing or reviewing HTTP APIs: resource paths, status codes, RFC 9457 errors, HTTP semantics, pagination of growing collections, a GET request-size budget for filters, validated and bounded inputs, and compatible evolution with deprecation.",
+  "author": {
+    "name": "Leonardo Marziali",
+    "url": "https://github.com/leonardo-marziali"
+  },
+  "homepage": "https://github.com/leonardo-marziali/agentic-development-kit",
+  "repository": "https://github.com/leonardo-marziali/agentic-development-kit.git",
+  "license": "Apache-2.0",
+  "keywords": ["rest", "api", "http", "api-design", "pagination", "validation", "rfc9457"]
+}

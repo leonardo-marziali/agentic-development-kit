@@ -8,6 +8,8 @@ and OpenAPI 3.0, 3.1 and 3.2. It provides:
 - version-accurate syntax skills;
 - starter templates;
 - bundle, split and breaking-change commands;
+- a documentation standard (rules O1–O10), with a Redocly ruleset that
+  projects opt into;
 - a session-scoped [Redocly CLI](https://redocly.com/docs/cli/) lint loop
   that keeps Claude fixing the specs it touched until they are valid.
 
@@ -61,6 +63,43 @@ and OpenAPI 3.0, 3.1 and 3.2. It provides:
   can't fetch Redocly, the check fails open with a note rather than
   blocking.
 
+### Documentation Standard
+
+Rules O1–O10 make a spec document the API well, not just validly. The
+`openapi-documentation-standards` skill explains each rule.
+
+| Rule | Asks for                                                              |
+| ---- | --------------------------------------------------------------------- |
+| O1   | DRY: repeated parameters, schemas, responses, examples are `$ref`'d   |
+| O2   | Examples on every body, with values the API could really produce      |
+| O3   | A short `summary` and a detailed Markdown `description`               |
+| O4   | A unique camelCase, verb-first `operationId`                          |
+| O5   | Every error response the operation returns, functional ones too       |
+| O6   | Precise schemas: descriptions, formats, `required`, documented limits |
+| O7   | camelCase fields and parameters, PascalCase component names           |
+| O8   | Every operation tagged, every tag described                           |
+| O9   | Deprecations marked, with the replacement and the sunset              |
+| O10  | A complete `info`: description, contact, license, semver version      |
+
+How the API itself is designed (paths, status codes, the error model, HTTP
+semantics, pagination, request size, validation, deprecation policy) is the
+[`rest-api-design`](../rest-api-design/README.md) plugin's guidance, and is
+not linted here.
+
+[`/openapi:setup`](#commands) opts a project in. It copies
+[`rulesets/openapi-standards.yaml`](rulesets/openapi-standards.yaml) and its
+custom rules ([`openapi-standards.mjs`](rulesets/openapi-standards.mjs)) into
+`.redocly/`, and makes the project's `redocly.yaml` extend them. From then
+on:
+
+- `redocly lint` checks the standard, in CI too;
+- the Stop hook blocks on its `error` rules on changed lines;
+- heuristic checks are `warn` and never block;
+- guidance-only parts (functional error completeness, realistic examples)
+  rely on the skill.
+
+Projects tune severities in their own `redocly.yaml`.
+
 ### Commands
 
 These are invoked manually only; Claude won't trigger them on its own.
@@ -69,7 +108,10 @@ These are invoked manually only; Claude won't trigger them on its own.
   pre-existing problems, and fix them.
 - **`/openapi:new [2.0|3.0|3.1|3.2] [path] [title]`**: scaffold a spec from
   the plugin's [templates](templates/). There is one per version, each clean
-  under Redocly's `recommended` ruleset. The default version is 3.1.
+  under Redocly's `recommended` ruleset and the documentation standard. The default
+  version is 3.1.
+- **`/openapi:setup [dir]`**: opt the project into the documentation standard, or
+  refresh its copy of the ruleset after a plugin update.
 - **`/openapi:bundle [root] [output] [--dereferenced]`**: bundle a multi-file
   description into one file (`redocly bundle`) and lint the result.
 - **`/openapi:split [spec] [dir]`**: split a single-file 3.x description into
@@ -81,6 +123,8 @@ These are invoked manually only; Claude won't trigger them on its own.
 
 ### Skills
 
+- **openapi-documentation-standards**: rules O1–O10, why each exists, and which
+  lint rule enforces it.
 - **openapi-authoring**: structure shared across versions (operations,
   `operationId`, components and `$ref` reuse, security, examples, file
   layout), how to detect a document's version, and which version to pick.
@@ -157,7 +201,10 @@ The suites cover:
 - the commit guard;
 - the changed-lines CLI, checked against the hook's own verdict;
 - the breaking-change script;
-- the templates, which must have zero Redocly problems.
+- the templates, which must have zero Redocly problems under both
+  `recommended` and the documentation standard;
+- the documentation-standard rules, unit-tested and through Redocly, with one
+  failing fixture per rule.
 
 Tests that need the real `redocly` or `oasdiff` skip locally when they are
 not on PATH, and never under CI, which installs both.
