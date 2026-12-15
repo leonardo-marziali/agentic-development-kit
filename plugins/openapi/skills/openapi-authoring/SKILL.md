@@ -1,6 +1,6 @@
 ---
 name: openapi-authoring
-description: Use when writing, extending or reviewing an OpenAPI or Swagger document — adding endpoints/operations, request or response schemas, parameters, security, examples, or reorganizing a spec into components and $ref files — or when choosing which OpenAPI version to use. Covers version detection and the structure common to all versions, and routes to the per-version syntax skill (swagger-2-0-syntax, openapi-3-0-syntax, openapi-3-1-syntax, openapi-3-2-syntax).
+description: Use when writing, extending or reviewing an OpenAPI or Swagger document — adding endpoints/operations, request or response schemas, parameters, security, examples, or reorganizing a spec into components and $ref files — or when choosing which OpenAPI version to use. Covers version detection and the structure common to all versions, and routes to the openapi-documentation-standards skill for documentation rules (O1–O10), the rest-api-design skill for REST design decisions, and to the per-version syntax skill (swagger-2-0-syntax, openapi-3-0-syntax, openapi-3-1-syntax, openapi-3-2-syntax).
 user-invocable: false
 ---
 
@@ -60,38 +60,34 @@ The `/openapi:new` command scaffolds any of the four from a lint-clean template.
 
 ### Operations
 
-- Give every operation a unique, stable **`operationId`** in camelCase verb form
-  (`listOrders`, `getOrder`, `createOrder`). Generators turn it into method
-  names, so renaming it is a breaking change for SDK users.
-- Give every operation a short **`summary`** (it becomes the docs title) and,
-  when the behaviour needs it, a longer `description` in CommonMark.
-- Use **`tags`** to group operations, and declare each tag once at the root with
-  a description.
-- Document the error responses clients must handle, not only the happy path.
-  Every operation needs at least one `4XX`. Add `401`/`403` when security
-  applies, `404` for item lookups, and `409`/`422` for writes that can conflict
-  or fail validation. Use one shared error schema for all of them.
-- Use `default` only as a catch-all next to explicit codes, never instead of
-  them.
+The documentation rules are in the `openapi-documentation-standards` skill.
+They are O1–O10, and each has an id to cite. In short:
+
+- A unique camelCase verb-first `operationId` (O4). Generators turn it into
+  method names, so renaming it is a breaking change for SDK users.
+- A short `summary` and a detailed Markdown `description` (O3).
+- At least one tag, declared at the root with a description (O8).
+- Every error the operation handles, functional ones included, with one
+  shared error schema (O5). Use `default` only as a catch-all next to
+  explicit codes, never instead of them.
 
 ### Paths and parameters
 
-- Write paths as plural nouns with templated ids: `/orders/{orderId}`. Every
-  `{param}` in a path needs a matching `in: path` parameter with
+- Every `{param}` in a path needs a matching `in: path` parameter with
   `required: true`.
-- Don't put a trailing slash on paths, and don't put the API version in paths
-  when the server URL already has it.
-- Name query parameters consistently in one case style, the API's own. Paginate
-  with the same parameter names everywhere.
+- Don't put the API version in paths when the server URL already has it.
+- How paths are named, which status codes an operation returns, and how
+  collections paginate are REST design decisions. Follow the
+  `rest-api-design` skill (R1–R8) where it is installed, or the API's
+  existing conventions.
 
 ### Schemas
 
 - Define each object once under the components section (`definitions` in 2.0)
-  and `$ref` it everywhere it is used. A copied inline schema drifts.
-- List `required` properties explicitly: absence of `required` means every
+  and `$ref` it everywhere it is used (O1). A copied inline schema drifts.
+- Be precise (O6): explicit `required`, every property described, and the
+  `format`, `enum` and bounds you know. Absence of `required` means every
   property is optional.
-- Constrain what you know: `format` (`date-time`, `uuid`, `email`, `int64`),
-  `enum`, `minimum`/`maximum`, `maxLength`, `pattern`.
 - Set `additionalProperties: false` only when the API really rejects unknown
   fields. Setting it on responses makes adding a field a breaking change for
   strict clients.
@@ -134,8 +130,9 @@ The `/openapi:new` command scaffolds any of the four from a lint-clean template.
 
 ### Examples
 
-- Examples drive mock servers and docs. Add one for each request body and each
-  success response, using realistic values that validate against the schema.
+- Every request body, success response and documented error gets an example
+  with values the API could really produce, never `string` or `foo` (O2).
+  Mock servers and docs serve them as they are.
 - The keyword differs by version and location: `example` vs `examples`, and a
   map of Example Objects vs a plain array in 3.1 schemas. Check the syntax
   skill.

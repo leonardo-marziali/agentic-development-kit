@@ -1,0 +1,133 @@
+# OpenAPI documentation standard (rules O1–O10) for Redocly CLI v2.
+#
+# Shipped by the openapi Claude Code plugin; `/openapi:setup` copies this file
+# and openapi-standards.mjs into a project's .redocly/ folder and makes the
+# project's redocly.yaml extend it. Re-run `/openapi:setup` to update it.
+#
+# It checks how well an API is documented, not how it is designed: REST
+# design (paths, status codes, error model, pagination, HTTP semantics) is the
+# rest-api-design plugin's guidance, and is deliberately not linted here.
+#
+# `error` blocks the plugin's Stop hook; `warn` is reported but never blocks.
+# Tune severities in your own redocly.yaml, not here: rules set there win.
+# The rationale for every rule is in the openapi-documentation-standards skill.
+
+extends:
+  - recommended
+
+plugins:
+  - ./openapi-standards.mjs
+
+rules:
+  # O1 DRY: reuse through components and $ref.
+  openapi-standards/no-duplicate-inline: error
+  openapi-standards/no-inline-body-schema: warn
+
+  # O2 Examples with realistic values.
+  no-invalid-schema-examples: error
+  openapi-standards/no-placeholder-examples: warn
+
+  # O3 Summary and description.
+  operation-summary: error
+  operation-description: error
+  rule/operation-summary-short:
+    subject:
+      type: Operation
+      property: summary
+    assertions:
+      maxLength: 80
+      notPattern: /\.$/
+    message: Keep the summary under 80 characters, without a trailing period; put details in the description.
+    severity: warn
+
+  # O4 operationId.
+  operation-operationId: error
+  operation-operationId-unique: error
+  operation-operationId-url-safe: error
+  rule/operation-id-camel-case:
+    subject:
+      type: Operation
+      property: operationId
+    assertions:
+      casing: camelCase
+    message: operationId must be camelCase, verb first (listOrders, getOrder, createOrder).
+    severity: error
+
+  # O5 Every error response the operation can return.
+  operation-4xx-response: error
+  openapi-standards/operation-required-errors: error
+
+  # O6 Precise schemas and documented limits.
+  parameter-description: error
+  openapi-standards/property-description: warn
+  openapi-standards/bounded-query-parameters: warn
+
+  # O7 Names inside the document.
+  openapi-standards/component-name-casing: warn
+  openapi-standards/parameter-name-casing: warn
+  rule/property-camel-case:
+    subject:
+      type: SchemaProperties
+    assertions:
+      casing: camelCase
+    message: Property names must be camelCase.
+    severity: warn
+
+  # O8 Tags.
+  operation-tag-defined: error
+  tag-description: error
+  rule/operation-tagged:
+    subject:
+      type: Operation
+      property: tags
+    assertions:
+      defined: true
+      nonEmpty: true
+    message: Every operation needs at least one tag.
+    severity: error
+
+  # O9 Deprecation documented.
+  openapi-standards/deprecation-documented: warn
+
+  # O10 Info.
+  info-contact: error
+  info-license: error
+  rule/info-description:
+    subject:
+      type: Info
+      property: description
+    assertions:
+      defined: true
+      nonEmpty: true
+    message: Describe what the API is for in info.description.
+    severity: error
+  rule/info-version-semver:
+    subject:
+      type: Info
+      property: version
+    assertions:
+      pattern: /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$/
+    message: info.version must be a semantic version (1.4.0).
+    severity: error
+
+# Rules Redocly defines only for OpenAPI 3.x: listing them under `rules`
+# would print "Unused rules" for every Swagger 2.0 document.
+oas3_0Rules: &oas3-rules # O1 DRY.
+  no-unused-components: error
+  component-name-unique: error
+  # O2 Every request and response body has an example. MediaType exists only
+  # in 3.x; Swagger 2.0 response examples are left to guidance.
+  no-invalid-media-type-examples: error
+  rule/media-type-example:
+    subject:
+      type: MediaType
+    assertions:
+      requireAny:
+        - example
+        - examples
+    message: Give every request and response body an example with realistic values.
+    severity: error
+  # O10 Real servers.
+  no-server-example.com: warn
+oas3_1Rules: *oas3-rules
+oas3_2Rules: *oas3-rules
