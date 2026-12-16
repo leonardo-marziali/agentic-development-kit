@@ -1,3 +1,10 @@
+## [5.7.1](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.7.0...v5.7.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **husky:** block only pushes that target main in pre-push ([#73](https://github.com/leonardo-marziali/agentic-development-kit/issues/73)) ([9560ee7](https://github.com/leonardo-marziali/agentic-development-kit/commit/9560ee7e9002e466d2a40f38827cad78fd8b15ad))
+
 # [5.7.0](https://github.com/leonardo-marziali/agentic-development-kit/compare/v5.6.0...v5.7.0) (2026-12-15)
 
 
