@@ -1,13 +1,31 @@
 #!/usr/bin/env sh
 
-protected_branch='main'
-current_branch=$(git symbolic-ref HEAD | sed -e 's,.*/\(.*\),\1,')
+# Block any push that updates, creates or deletes the protected branch on
+# the remote. Git passes one line per ref being pushed on stdin:
+#   <local ref> <local sha> <remote ref> <remote sha>
+# Checking the remote ref (not the checked-out branch) lets other pushes
+# through from anywhere, including deleting a merged branch while on main.
 
-if [ "$current_branch" = "$protected_branch" ]; then
+protected_branch='main'
+protected_ref="refs/heads/$protected_branch"
+blocked=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ "$remote_ref" = "$protected_ref" ]; then
+        blocked=1
+        source_branch=${local_ref#refs/heads/}
+    fi
+done
+
+if [ "$blocked" -eq 1 ]; then
     echo ""
     echo "🚫 Direct pushes to '$protected_branch' are blocked."
     echo "👉 Please open a Pull Request instead:"
-    echo "   https://github.com/leonardo-marziali/agentic-development-kit/compare/$protected_branch...$current_branch"
+    if [ -n "$source_branch" ] && [ "$source_branch" != "$protected_branch" ] && [ "$source_branch" != "(delete)" ]; then
+        echo "   https://github.com/leonardo-marziali/agentic-development-kit/compare/$protected_branch...$source_branch"
+    else
+        echo "   https://github.com/leonardo-marziali/agentic-development-kit/compare"
+    fi
     echo ""
     exit 1
 fi
